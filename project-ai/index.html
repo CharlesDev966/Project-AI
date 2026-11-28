@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project AI</title>
+<meta name="description" content="Write your final year project one chapter at a time, in your department's format.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Cpath d='M12 3 21 12 12 21 3 12Z' fill='%23a78bfa'/%3E%3Cpath d='M12 8 16 12 12 16 8 12Z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/pj-home.css">
+<link rel="stylesheet" href="/pj-kin.css">
+</head><body>
+<div id="pjp" class="show" aria-label="Project AI"></div>
+<template id="pjHomeTpl">
+<div id="pjSplash" aria-hidden="true">
+  <div class="tw-animate-splashOut tw-fixed tw-inset-0 tw-z-50 tw-flex tw-flex-col tw-items-center tw-justify-center tw-overflow-hidden tw-bg-black tw-font-sans tw-text-white" style="position:absolute">
+    <div class="tw-absolute tw-left-1/2 tw-top-1/2 tw-h-[560px] tw-w-[560px] tw--translate-x-1/2 tw--translate-y-1/2 tw-rounded-full tw-bg-[radial-gradient(circle,rgba(124,58,237,.55),rgba(76,29,149,.18)_45%,transparent_70%)] tw-animate-glow"></div>
+    <div class="tw-relative tw-grid tw-h-[132px] tw-w-[132px] tw-place-items-center">
+      <span class="tw-absolute tw-inset-0 tw-rounded-full tw-border tw-border-violet-400/60 tw-animate-ring"></span>
+      <span class="tw-absolute tw-inset-0 tw-rounded-full tw-border tw-border-fuchsia-400/40 tw-animate-ring" style="animation-delay:.9s"></span>
+      <div class="tw-relative tw-animate-logoIn">
+        <span class="tw-relative tw-grid tw-rounded-[26px] tw-place-items-center tw-bg-black tw-shadow-[0_0_70px_rgba(217,70,239,.5),inset_0_0_0_1px_rgba(255,255,255,.16)]" style="width:84px;height:84px"><svg viewBox="0 0 24 24" style="width:47px;height:47px"><defs><linearGradient id="l3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><path d="M12 1.8 22.2 12 12 22.2 1.8 12Z" fill="url(#l3)"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12Z" fill="#000"/><path d="M12 10 14 12 12 14 10 12Z" fill="#fff"/></svg></span>
+      </div>
+    </div>
+    <div class="tw-relative tw-mt-9 tw-flex tw-text-[44px] tw-font-semibold tw-leading-none tw-tracking-[-0.04em]"><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.45s">P</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.53s">r</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.60s">o</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.68s">j</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.75s">e</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.82s">c</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter " style="animation-delay:0.90s">t</span><span class="tw-inline-block tw-w-[.28em]"></span><span class="tw-inline-block tw-opacity-0 tw-animate-letter tw-bg-[linear-gradient(90deg,#c4b5fd,#f0abfc)] tw-bg-clip-text tw-text-transparent" style="animation-delay:1.05s">A</span><span class="tw-inline-block tw-opacity-0 tw-animate-letter tw-bg-[linear-gradient(90deg,#c4b5fd,#f0abfc)] tw-bg-clip-text tw-text-transparent" style="animation-delay:1.13s">I</span></div>
+    <p class="tw-relative tw-mt-4 tw-text-[14px] tw-text-violet-200/70 tw-animate-fade" style="animation-delay:1.35s">Write your project, one chapter at a time</p>
+    <div class="tw-absolute tw-bottom-[18%] tw-h-[3px] tw-w-[210px] tw-overflow-hidden tw-rounded-full tw-bg-white/10">
+      <div class="tw-h-full tw-w-full tw-origin-left tw-rounded-full tw-bg-[linear-gradient(90deg,#a78bfa,#f0abfc,#67e8f9)] tw-animate-bar"></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="pjHome">
+<div id="pjHomeIn" class="tw-group tw-relative tw-min-h-full tw-overflow-x-hidden tw-bg-black tw-font-sans tw-text-white tw-antialiased" data-ready="false">
+
+
+  
+  <section class="tw-relative tw-overflow-hidden tw-bg-[linear-gradient(180deg,#000_0%,#0c0420_14%,#1f0b4a_34%,#3b1480_54%,#5b21b6_74%,#7c3aed_92%,#8b5cf6_100%)] tw-pb-[190px]">
+    <nav class="tw-relative tw-z-20 tw-flex tw-items-center tw-justify-between tw-gap-3 tw-px-4 tw-py-4 md:tw-px-8">
+      <div class="tw-flex tw-items-center tw-gap-3">
+        
+        <span class="tw-relative tw-grid tw-rounded-[10px] tw-place-items-center tw-bg-black tw-shadow-[0_0_22px_rgba(217,70,239,.5),inset_0_0_0_1px_rgba(255,255,255,.16)]" style="width:36px;height:36px"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><defs><linearGradient id="l4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><path d="M12 1.8 22.2 12 12 22.2 1.8 12Z" fill="url(#l4)"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12Z" fill="#000"/><path d="M12 10 14 12 12 14 10 12Z" fill="#fff"/></svg></span>
+        <button data-pj-scroll="features" class="tw-hidden tw-items-center tw-gap-1 tw-pl-3 tw-text-[14px] tw-text-white/70 hover:tw-text-white md:tw-flex">Features <svg class="tw-h-3 tw-w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button data-pj-scroll="how" class="tw-hidden tw-items-center tw-gap-1 tw-text-[14px] tw-text-white/70 hover:tw-text-white md:tw-flex">How it works <svg class="tw-h-3 tw-w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div class="tw-flex tw-items-center tw-gap-2">
+        <button data-pj="topics" class="tw-hidden tw-h-10 tw-items-center tw-rounded-lg tw-px-4 tw-text-[14px] tw-text-white/80 hover:tw-text-white sm:tw-flex">Find a topic</button>
+        <button data-pj="start" class="tw-h-10 tw-rounded-lg tw-bg-white tw-px-4 tw-text-[14px] tw-font-medium tw-text-black hover:tw-bg-violet-100">Get started</button>
+      </div>
+    </nav>
+
+    <div class="tw-relative tw-z-10 tw-mx-auto tw-flex tw-max-w-[1100px] tw-flex-col tw-items-center tw-px-4 tw-pt-10 md:tw-pt-16">
+      <button data-pj-scroll="features" class="tw-opacity-0 group-data-[ready=true]:tw-animate-rise tw-inline-flex tw-items-center tw-gap-2 tw-rounded-full tw-border tw-border-white/10 tw-bg-black/35 tw-px-4 tw-py-1.5 tw-text-[12.5px] tw-text-white/55 tw-backdrop-blur">
+        Department format, version 2. <b class="tw-font-medium tw-text-white">See what is new →</b>
+      </button>
+
+      <h1 class="tw-relative tw-mt-9 tw-text-center tw-text-[clamp(42px,12.2vw,150px)] tw-font-semibold tw-leading-[0.92] tw-tracking-[-0.045em] tw-text-white">
+        <span class="tw-block tw-whitespace-nowrap tw-opacity-0 group-data-[ready=true]:tw-animate-rise" style="animation-delay:.1s">One Chapter</span>
+        <span class="tw-block tw-whitespace-nowrap tw-opacity-0 group-data-[ready=true]:tw-animate-rise" style="animation-delay:.22s">at a Time</span>
+
+        
+        <span class="tw-pointer-events-none tw-absolute tw--left-[2%] tw-top-[58%] tw-z-10 tw-block tw-w-[22%] tw-opacity-0 group-data-[ready=true]:tw-animate-pop" style="animation-delay:.45s">
+          <span class="tw-block tw-animate-float">
+            <span class="tw-relative tw-block tw-aspect-[140/120] tw-w-full [perspective:900px] tw-drop-shadow-[0_26px_28px_rgba(46,16,101,.65)]">
+              <span class="tw-absolute tw-inset-0 tw-block [transform-style:preserve-3d] tw-animate-spin3d"><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-45.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#3b0764"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-42.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#601685"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-40.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#8525a5"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-37.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#ab33c6"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-35.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#d042e7"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-32.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#d24aef"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-30.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#ca4fef"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-27.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#c154f0"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-25.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#b859f0"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-22.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#ad62f2"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-20.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#a06df5"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-17.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#9378f9"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-15.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#8684fc"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-12.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#808eff"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-10.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#9198fe"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-7.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#a2a2fe"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-5.0px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#b3abfd"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(-2.5px)" aria-hidden="true"><polygon points="8,62 126,6 98,62 126,118" fill="#c4b5fd"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 140 120" style="transform:translateZ(0)" aria-hidden="true"><defs><linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e8ff"/><stop offset=".55" stop-color="#c4a2fb"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="g1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+       <polygon points="8,62 98,62 126,118" fill="url(#g1b)"/><polygon points="8,62 126,6 98,62" fill="url(#g1a)"/><polyline points="8,62 126,6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </span>
+          </span>
+        </span>
+        
+        <span class="tw-pointer-events-none tw-absolute tw--right-[4%] tw--top-[17%] tw-z-10 tw-block tw-w-[21%] tw-opacity-0 group-data-[ready=true]:tw-animate-pop" style="animation-delay:.6s">
+          <span class="tw-block tw-animate-floatb">
+            <span class="tw-relative tw-block tw-aspect-square tw-w-full [perspective:900px] tw-drop-shadow-[0_26px_28px_rgba(46,16,101,.65)]">
+              <span class="tw-absolute tw-inset-0 tw-block [transform-style:preserve-3d] tw-animate-spin3db"><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-45.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#3b0764"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-42.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#601685"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-40.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#8525a5"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-37.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#ab33c6"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-35.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#d042e7"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-32.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#d24aef"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-30.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#ca4fef"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-27.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#c154f0"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-25.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#b859f0"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-22.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#ad62f2"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-20.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#a06df5"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-17.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#9378f9"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-15.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#8684fc"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-12.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#808eff"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-10.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#9198fe"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-7.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#a2a2fe"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-5.0px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#b3abfd"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(-2.5px)" aria-hidden="true"><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="#c4b5fd"/></svg><svg class="tw-absolute tw-inset-0 tw-h-full tw-w-full" viewBox="0 0 130 130" style="transform:translateZ(0)" aria-hidden="true"><defs><linearGradient id="g2a" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f1e4ff"/><stop offset=".5" stop-color="#c79bfc"/><stop offset="1" stop-color="#9d5bf2"/></linearGradient><radialGradient id="g2h" cx=".28" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+       <path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="url(#g2a)"/><path d="M34 10H96A26 26 0 0 1 122 36V78A26 26 0 0 1 96 104H82L66 124L54 104H34A26 26 0 0 1 8 78V36A26 26 0 0 1 34 10Z" fill="url(#g2h)"/></svg></span>
+            </span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="tw-mx-auto tw-mt-9 tw-max-w-[560px] tw-text-center tw-text-[16px] tw-leading-[1.55] tw-text-white/85 tw-opacity-0 group-data-[ready=true]:tw-animate-rise md:tw-text-[18px]" style="animation-delay:.5s">
+        Write your final year project the way your department expects it: five chapters, Times New Roman, double spacing, real tables and a sample size that actually adds up. One chapter at a time.
+      </p>
+      <div class="tw-mt-9 tw-flex tw-flex-wrap tw-items-center tw-justify-center tw-gap-3 tw-opacity-0 group-data-[ready=true]:tw-animate-rise" style="animation-delay:.65s">
+        <button data-pj="start" class="tw-h-12 tw-rounded-xl tw-bg-white tw-px-7 tw-text-[16px] tw-font-medium tw-text-black tw-shadow-[0_10px_40px_-10px_rgba(255,255,255,.5)] tw-transition hover:tw--translate-y-0.5 hover:tw-bg-violet-50">Get started</button>
+        <button data-pj="continue" class="tw-hidden tw-h-12 tw-rounded-xl tw-border tw-border-white/25 tw-bg-white/5 tw-px-6 tw-text-[15px] tw-font-medium tw-text-white tw-backdrop-blur hover:tw-bg-white/10">Continue a saved project</button>
+      </div>
+    </div>
+
+    
+    <div class="tw-pointer-events-none tw-absolute tw-inset-x-0 tw-bottom-0 tw-h-[190px] tw-overflow-hidden">
+      <div class="tw-absolute tw-left-1/2 tw-top-[64px] tw-h-[640px] tw-w-[190%] tw--translate-x-1/2 tw-rounded-[50%] tw-shadow-[0_-4px_30px_6px_rgba(196,181,253,.95),0_-46px_130px_34px_rgba(124,58,237,.6)] tw-animate-glow"></div>
+      <div class="tw-absolute tw-left-1/2 tw-top-[64px] tw-h-[640px] tw-w-[190%] tw--translate-x-1/2 tw-rounded-[50%] tw-bg-black tw-shadow-[inset_0_4px_16px_rgba(237,226,255,.95)]"></div>
+    </div>
+  </section>
+
+  
+  <section class="tw-px-4 tw-pb-20 tw-pt-6 tw-text-center">
+    <p class="tw-text-[12.5px] tw-text-white/45">Built around the department's own framework</p>
+    <div class="tw-mx-auto tw-mt-6 tw-flex tw-max-w-[760px] tw-flex-wrap tw-items-center tw-justify-center tw-gap-x-8 tw-gap-y-4 tw-text-[14px] tw-font-medium tw-text-white/65">
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rotate-45 tw-rounded-[3px] tw-bg-violet-300"></i>Chapters 1 to 5</span>
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-fuchsia-300"></i>Taro Yamane</span>
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rotate-45 tw-rounded-[3px] tw-bg-cyan-300"></i>4-point Likert</span>
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-violet-300"></i>Chi-square</span>
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rotate-45 tw-rounded-[3px] tw-bg-fuchsia-300"></i>Ex post facto</span>
+      <span class="tw-flex tw-items-center tw-gap-2"><i class="tw-block tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-cyan-300"></i>APA 7th</span>
+    </div>
+  </section>
+
+  
+  <section id="pjFeatures" class="tw-px-4 tw-pb-24 tw-pt-4 tw-text-center md:tw-px-8">
+    <h2 class="tw-text-[clamp(34px,6vw,56px)] tw-font-semibold tw-leading-[1.05] tw-tracking-[-0.035em]">Everything you need</h2>
+    <p class="tw-mx-auto tw-mt-5 tw-max-w-[520px] tw-text-[16px] tw-leading-[1.55] tw-text-white/60">A research writer tailored to the department. It follows the project format, does the sampling arithmetic for you, and keeps every chapter consistent with the next.</p>
+    <div class="tw-mx-auto tw-mt-14 tw-grid tw-max-w-[1060px] tw-gap-4 md:tw-grid-cols-3">
+      <article class="tw-rounded-3xl tw-border tw-border-white/[.09] tw-bg-[#0c0c0c] tw-px-7 tw-py-9 tw-transition hover:tw--translate-y-1 hover:tw-border-violet-400/40">
+        <div class="tw-mx-auto tw-grid tw-h-12 tw-w-12 tw-place-items-center tw-rounded-xl tw-bg-white tw-text-black"><svg class="tw-h-5 tw-w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3 class="tw-mt-6 tw-text-[17px] tw-font-semibold">The department format</h3>
+        <p class="tw-mt-3 tw-text-[14.5px] tw-leading-[1.6] tw-text-white/55">Times New Roman 12 pt, double spacing, one inch margins, numbered sections, three line tables and page numbers, exactly like your own project file.</p>
+      </article>
+      <article class="tw-rounded-3xl tw-border tw-border-white/[.09] tw-bg-[#0c0c0c] tw-px-7 tw-py-9 tw-transition hover:tw--translate-y-1 hover:tw-border-violet-400/40">
+        <div class="tw-mx-auto tw-grid tw-h-12 tw-w-12 tw-place-items-center tw-rounded-xl tw-bg-white tw-text-black"><svg class="tw-h-5 tw-w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
+        <h3 class="tw-mt-6 tw-text-[17px] tw-font-semibold">Survey or ex post facto</h3>
+        <p class="tw-mt-3 tw-text-[14.5px] tw-leading-[1.6] tw-text-white/55">Choose a questionnaire study with Taro Yamane sampling and Chi-square tests, or an ex post facto study with regression on annual report data.</p>
+      </article>
+      <article class="tw-rounded-3xl tw-border tw-border-white/[.09] tw-bg-[#0c0c0c] tw-px-7 tw-py-9 tw-transition hover:tw--translate-y-1 hover:tw-border-violet-400/40">
+        <div class="tw-mx-auto tw-grid tw-h-12 tw-w-12 tw-place-items-center tw-rounded-xl tw-bg-white tw-text-black"><svg class="tw-h-5 tw-w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></div>
+        <h3 class="tw-mt-6 tw-text-[17px] tw-font-semibold">A real Word file</h3>
+        <p class="tw-mt-3 tw-text-[14.5px] tw-leading-[1.6] tw-text-white/55">Download a proper .docx with heading styles, so your table of contents builds in two clicks. Sample sizes, tables and test results are calculated, never guessed.</p>
+      </article>
+    </div>
+  </section>
+
+  
+  <section id="pjHow" class="tw-relative tw-overflow-hidden tw-bg-[linear-gradient(180deg,#000_0%,#12062e_30%,#2a0f5e_70%,#3b1480_100%)] tw-px-4 tw-pt-8 tw-text-center md:tw-px-8">
+    <h2 class="tw-text-[clamp(32px,5.5vw,52px)] tw-font-semibold tw-leading-[1.05] tw-tracking-[-0.035em]">Intuitive interface</h2>
+    <p class="tw-mx-auto tw-mt-5 tw-max-w-[520px] tw-text-[16px] tw-leading-[1.55] tw-text-white/65">Watch your project get written section by section. Stop whenever you like, edit any section, regenerate the ones you do not like and export when you are happy.</p>
+
+    <div class="tw-mx-auto tw-mt-16 tw-max-w-[1020px] [perspective:1500px]">
+      <div class="tw-origin-top tw-overflow-hidden tw-rounded-t-[26px] tw-border tw-border-white/10 tw-bg-[#08080a] tw-text-left tw-shadow-[0_-30px_120px_-20px_rgba(167,139,250,.55)] tw-animate-tilt" style="height:520px">
+        <div class="tw-flex tw-items-center tw-gap-3 tw-border-b tw-border-white/[.07] tw-px-4 tw-py-3">
+          <span class="tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-white/25"></span><span class="tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-white/25"></span><span class="tw-h-2.5 tw-w-2.5 tw-rounded-full tw-bg-white/25"></span>
+          <span class="tw-ml-auto tw-w-40 tw-rounded-lg tw-bg-white/[.07] tw-px-3 tw-py-1.5 tw-text-[11px] tw-text-white/45 md:tw-w-56">Search sections</span>
+        </div>
+        <div class="tw-flex">
+          <div class="tw-hidden tw-w-14 tw-flex-none tw-flex-col tw-items-center tw-gap-5 tw-border-r tw-border-white/[.07] tw-py-5 tw-text-white/55 sm:tw-flex">
+            <span class="tw-grid tw-h-8 tw-w-8 tw-place-items-center tw-rounded-lg tw-bg-white/15 tw-text-white"><svg class="tw-h-4 tw-w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+            <svg class="tw-h-4 tw-w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <svg class="tw-h-4 tw-w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <svg class="tw-h-4 tw-w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </div>
+          <div class="tw-hidden tw-w-[210px] tw-flex-none tw-border-r tw-border-white/[.07] tw-p-4 tw-text-[13px] md:tw-block">
+            <div class="tw-flex tw-items-center tw-gap-3 tw-font-semibold"><span class="tw-grid tw-h-8 tw-w-8 tw-place-items-center tw-rounded-lg tw-bg-white/15 tw-text-[12px]">P</span>Draft</div>
+            <div class="tw-ml-4 tw-mt-3 tw-space-y-1 tw-text-white/65">
+              <div class="tw-rounded-lg tw-px-3 tw-py-2">Title page</div><div class="tw-rounded-lg tw-px-3 tw-py-2">Abstract</div>
+              <div class="tw-rounded-lg tw-px-3 tw-py-2">Chapter 1</div><div class="tw-rounded-lg tw-px-3 tw-py-2">Chapter 2</div>
+              <div class="tw-rounded-lg tw-bg-white/[.08] tw-px-3 tw-py-2 tw-text-white">Chapter 3</div><div class="tw-rounded-lg tw-px-3 tw-py-2">Chapter 4</div><div class="tw-rounded-lg tw-px-3 tw-py-2">Chapter 5</div>
+            </div>
+            <div class="tw-mt-5 tw-space-y-3 tw-font-semibold"><div class="tw-flex tw-items-center tw-gap-3"><span class="tw-grid tw-h-8 tw-w-8 tw-place-items-center tw-rounded-lg tw-bg-white/15">★</span>References</div><div class="tw-flex tw-items-center tw-gap-3"><span class="tw-grid tw-h-8 tw-w-8 tw-place-items-center tw-rounded-lg tw-bg-white/15">≡</span>Appendix</div></div>
+          </div>
+          <div class="tw-min-w-0 tw-flex-1">
+            <div class="tw-flex tw-items-center tw-justify-between tw-border-b tw-border-white/[.07] tw-px-5 tw-py-3.5 tw-text-[13px]"><span class="tw-text-white/45">Draft / <b class="tw-font-semibold tw-text-white">Chapter 3</b></span><span class="tw-grid tw-h-8 tw-w-8 tw-place-items-center tw-rounded-lg tw-bg-white/10 tw-text-[12px]">⇪</span></div>
+            <div class="tw-px-5 tw-py-5">
+              <h3 class="tw-text-[24px] tw-font-semibold">Methodology</h3>
+              <div class="tw-mt-6 tw-space-y-4 tw-text-[13.5px]">
+                <div class="tw-text-[12px] tw-text-white/40">Design</div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-grid tw-h-4 tw-w-4 tw-place-items-center tw-rounded-full tw-border tw-border-white/30 tw-text-[9px]">✓</span><span class="tw-flex-1 tw-text-white/40 tw-line-through">3.1 Introduction</span><span class="tw-rounded-full tw-border tw-border-emerald-400/25 tw-bg-emerald-400/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-emerald-300">Done</span></div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-grid tw-h-4 tw-w-4 tw-place-items-center tw-rounded-full tw-border tw-border-white/30 tw-text-[9px]">✓</span><span class="tw-flex-1 tw-text-white/40 tw-line-through">3.2 Research Design</span><span class="tw-rounded-full tw-border tw-border-emerald-400/25 tw-bg-emerald-400/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-emerald-300">Done</span></div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-h-4 tw-w-4 tw-rounded-full tw-border tw-border-white/30"></span><span class="tw-flex-1">3.3 Area of the Study</span><span class="tw-rounded-full tw-border tw-border-amber-300/25 tw-bg-amber-300/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-amber-200 tw-animate-blink">Writing</span></div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-h-4 tw-w-4 tw-rounded-full tw-border tw-border-white/30"></span><span class="tw-flex-1">3.4 Population of the Study</span><span class="tw-rounded-full tw-border tw-border-white/15 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-white/45">Queued</span></div>
+                <div class="tw-pt-2 tw-text-[12px] tw-text-white/40">Sampling</div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-h-4 tw-w-4 tw-rounded-full tw-border tw-border-white/30"></span><span class="tw-flex-1">3.5 Sample Size and Sampling Technique</span><span class="tw-rounded-full tw-border tw-border-white/15 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-white/45">Queued</span></div>
+                <div class="tw-flex tw-items-center tw-gap-3"><span class="tw-h-4 tw-w-4 tw-rounded-full tw-border tw-border-white/30"></span><span class="tw-flex-1">3.6 Sources and Nature of Data</span><span class="tw-rounded-full tw-border tw-border-white/15 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-text-white/45">Queued</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="tw-bg-[#3b1480] tw-bg-[linear-gradient(180deg,#3b1480,#1a0840_55%,#000)] tw-px-4 tw-pb-16 tw-pt-24 tw-text-center">
+    <h2 class="tw-text-[clamp(30px,5vw,46px)] tw-font-semibold tw-leading-[1.08] tw-tracking-[-0.03em]">Ready when you are</h2>
+    <p class="tw-mx-auto tw-mt-4 tw-max-w-[470px] tw-text-[15.5px] tw-leading-[1.55] tw-text-white/65">Tell Project AI your topic and it plans the study, then writes every chapter in the department format.</p>
+    <button data-pj="start" class="tw-mt-8 tw-h-12 tw-rounded-xl tw-bg-white tw-px-8 tw-text-[16px] tw-font-medium tw-text-black hover:tw-bg-violet-50">Get started</button>
+    <p class="tw-mx-auto tw-mt-14 tw-max-w-[600px] tw-text-[12.5px] tw-leading-[1.6] tw-text-white/40">Project AI writes a draft to support your own research. Check every fact, confirm every reference exists, replace the illustrative data with your own findings and write it in your own voice before you submit anything.</p>
+  </section>
+</div>
+</div>
+</template>
+<script src="/pj-study.js"></script>
+<script src="/pj-doc.js"></script>
+<script src="/pj-kin.js"></script>
+<script src="/app.js"></script>
+</body></html>
