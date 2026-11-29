@@ -37,7 +37,7 @@ PJGEN=["c1","c2a","c2b","c3","c4","c5","abs","refs"], /* AI writing order: the a
 PJSH={title:"Preliminary pages",abs:"Abstract",c1:"Chapter 1",c2a:"Chapter 2, part 1",c2b:"Chapter 2, part 2",c3:"Chapter 3",c4:"Chapter 4",c5:"Chapter 5",refs:"References",appx:"Appendix"},
 PJN="Academic integrity note: this is an AI-generated draft to support your own research and writing. Review and fact-check every claim, confirm that every reference really exists, replace the illustrative data with your own findings, rewrite it in your own voice, and follow your department's and supervisor's rules before submitting anything.",
 PJK="projectAiProjects",
-PJD0=()=>({topic:"",level:"Undergraduate / Bachelor's",field:"Accounting",cite:"APA 7th edition",method:"auto",org:"",population:"",groups:"",details:{name:"",regNo:"",supervisor:"",monthYear:"",faculty:"Faculty of Management Sciences",hod:"",examiner:""}});
+PJD0=()=>({topic:"",level:"Undergraduate / Bachelor's",field:"Accounting",cite:"APA 7th edition",method:"auto",org:"",population:"",groups:"",details:{name:"",regNo:"",supervisor:"",monthYear:"",faculty:"",university:"",hod:"",examiner:""}});
 let PJ={id:null,form:PJD0(),bp:null,parts:{},done:{},bak:{},run:false,ctl:null,err:"",cur:"",fail:null,edit:null,view:"home",tab:"draft",splash:false,sT:0};
 const pjHTML=t=>PJDoc.toHTML(PJDoc.parse(PJDoc.clean(t))),
  pjList=()=>{try{return JSON.parse(localStorage.getItem(PJK)||"[]")}catch(e){return []}},
@@ -57,10 +57,10 @@ function pjCites(){const t=PJO.filter(k=>PJ.done[k]&&!["title","appx","refs"].in
  return [...set].filter(x=>x.length<80).slice(0,90)}
 function pjReadForm(){const g=id=>{const e=document.getElementById(id);return e?e.value:null},f=PJ.form;let v;
  if((v=g("pjT"))!==null)f.topic=v;if((v=g("pjF"))!==null)f.field=v;if((v=g("pjC"))!==null)f.cite=v;if((v=g("pjOrg"))!==null)f.org=v;if((v=g("pjPop"))!==null)f.population=v.replace(/\D/g,"");if((v=g("pjGrp2"))!==null)f.groups=v;
- const d=f.details=f.details||{};[["pjDn","name"],["pjDr","regNo"],["pjDs","supervisor"],["pjDm","monthYear"],["pjDf","faculty"],["pjDh","hod"],["pjDx","examiner"]].forEach(([i,k])=>{const x=g(i);if(x!==null)d[k]=x})}
+ const d=f.details=f.details||{};[["pjDn","name"],["pjDr","regNo"],["pjDs","supervisor"],["pjDm","monthYear"],["pjDf","faculty"],["pjDu","university"],["pjDh","hod"],["pjDx","examiner"]].forEach(([i,k])=>{const x=g(i);if(x!==null)d[k]=x})}
 const pjFormOut=()=>{const f=PJ.form;return{topic:f.topic,level:f.level,field:f.field,cite:f.cite,population:f.population,details:f.details}};
 /* local, no-AI parts built from the plan */
-function pjLocal(){const S=PJStudy.buildStudy(PJ.bp,{population:PJ.form.population});PJ.parts.title=PJStudy.titlePage(PJ.bp,PJ.form);PJ.done.title=1;PJ.parts.appx=PJStudy.appendix(PJ.bp,S);PJ.done.appx=1}
+function pjLocal(){const S=PJStudy.buildStudy(PJ.bp,{population:PJ.form.population});PJ.parts.title=PJStudy.titlePage(PJ.bp,PJ.form);PJ.done.title=1;PJ.parts.appx=PJStudy.appendix(PJ.bp,S,PJ.form);PJ.done.appx=1}
 
 /* ---------- Project Topic Generator ---------- */
 const TGK="projectAiTopics";
@@ -149,7 +149,7 @@ function pjSetup(){const f=PJ.form,d=f.details||{},l=pjList(),opt=(a,v)=>a.map(x
  <div class="pjRow2"><label>Population size <span class="note">(optional)</span><input class="inp" id="pjPop" inputmode="numeric" maxlength="3" placeholder="e.g. 65" value="${esc(f.population||"")}"></label><label>Citation style<select class="inp" id="pjC">${opt(["APA 7th edition","Harvard","MLA","Chicago","IEEE"],f.cite)}</select></label></div>
  <p class="note" style="margin-top:-6px">Questionnaire: the staff or respondents you can reach. Ex post facto: the number of firms you will study. Leave blank and the writer picks a sensible size.</p>
  <label>Respondent groups <span class="note">(optional, questionnaire only, up to three, separated by commas)</span>${inp("pjGrp2",f.groups,"e.g. Accounts, Administration, Programmes",140)}</label>
- <details class="pjDet"${d.name||d.regNo||d.supervisor?" open":""}><summary>Cover and title page details (optional)</summary><div class="pjRow2"><label>Your full name${inp("pjDn",d.name,"",80)}</label><label>Registration number${inp("pjDr",d.regNo,"",30)}</label></div><div class="pjRow2"><label>Supervisor${inp("pjDs",d.supervisor,"",80)}</label><label>Month and year${inp("pjDm",d.monthYear,"e.g. October 2026",30)}</label></div><div class="pjRow2"><label>Head of Department${inp("pjDh",d.hod,"",80)}</label><label>External examiner <span class="note">(optional)</span>${inp("pjDx",d.examiner,"",80)}</label></div><label style="margin-top:12px">Faculty${inp("pjDf",d.faculty,"",80)}</label></details>
+ <details class="pjDet"${d.name||d.regNo||d.supervisor?" open":""}><summary>Cover and title page details (optional)</summary><div class="pjRow2"><label>Your full name${inp("pjDn",d.name,"",80)}</label><label>Registration number${inp("pjDr",d.regNo,"",30)}</label></div><div class="pjRow2"><label>Supervisor${inp("pjDs",d.supervisor,"",80)}</label><label>Month and year${inp("pjDm",d.monthYear,"e.g. October 2026",30)}</label></div><div class="pjRow2"><label>Head of Department${inp("pjDh",d.hod,"",80)}</label><label>External examiner <span class="note">(optional)</span>${inp("pjDx",d.examiner,"",80)}</label></div><div class="pjRow2"><label>Faculty${inp("pjDf",d.faculty,"e.g. Faculty of Management Sciences",80)}</label><label>University${inp("pjDu",d.university,"e.g. University of Uyo",80)}</label></div></details>
  <p class="note" id="pjE" style="color:var(--r)">${esc(PJ.err||"")}</p><button class="btn p" id="pjGo" style="height:52px;font-size:17px;margin-top:12px">Generate draft</button>
  <p class="note">A full draft takes about 9 requests from your daily allowance (one to plan the study and eight to write it). Do not type personal details in the topic.</p></div></div>
  <aside><div class="pjSide"><h3>A draft is a starting point</h3><p>The tables of results use illustrative sample data and say so. Replace them with your own field results, check every reference, and write it up in your own words before you submit anything.</p></div>
