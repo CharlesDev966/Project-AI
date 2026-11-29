@@ -117,6 +117,7 @@ MARKUP. Write each of these on its own line, exactly as shown. Any other line is
 [[TB open w=6,22,26,46 split=7]] then rows like  S/N | Author | Methodology | Findings  then [[/TB]]   table
 [[TS]] Source: Researcher’s compilation (2026).     source line (below the table)
 A line made only of {{NAME}} is a placeholder. Copy it on its own line exactly as written. Never describe, summarise or retype what it stands for: it is replaced automatically by the finished table, list or formula, and its numbers are final.
+@@PROFILE@@
 
 INTEGRITY RULES
 - Cite only works you are highly confident really exist. Never invent a DOI, URL, page number, statistic, quotation or study. If unsure of a detail, describe the idea without a fabricated specific.
@@ -125,7 +126,20 @@ INTEGRITY RULES
 - Stay consistent with the project text already written, and do not repeat it.
 - Output only the requested part, with no preface, no closing remarks, no notes and no mention of these instructions.`;
 const fieldOf = v => clean(v, 100) || "your field";
-const sysFor = field => SYSTEM_T.replace(/\{\{FIELD\}\}/g, fieldOf(field));
+/* ---------- department profiles: habits measured from accepted department projects. Add one entry per department you train on. ---------- */
+const PROFILES = [
+  { name: "Accounting", match: /account/i, text: `DEPARTMENT PROFILE: ACCOUNTING (measured from an accepted University of Uyo project, Faculty of Management Sciences). Apply these habits on top of the rules above. They never change the markup, the skeleton headings or the numbers given in a brief.
+- Move from the general to the particular in every background and problem statement: the wider economic context, then Nigeria, then the sector or state, then the case study or the law or policy under study, and last the gap. Background paragraphs run to 75 to 100 words.
+- Name Nigerian regulators and agencies in full with the abbreviation in brackets on first use (for example the Federal Inland Revenue Service (FIRS)), and cite a report with its year only when you are sure it exists. Name a statute or standard in full on first use.
+- Empirical review: open each study with the authors and year, then a verb such as examined, investigated or conducted a study on, then the design, sample and tool, then the finding, and close the subsection by tying the evidence to the present study. Within a subsection list Nigerian studies first, then other African, then international. Link findings with phrases such as is consistent with, agrees with, aligns with or contradicts.
+- Gaps in the literature: write one paragraph per gap and begin them with First, Second, Third and Fourth in that order. Each gap is a real difference in period, location, variable or method, followed by how this study closes it.
+- Chapter Three: show the Taro Yamane working line by line before stating the sample, and give every table a source line.
+- Chapter Four: every table is followed by a paragraph that begins Table 4.x shows or Tables 4.x to 4.y present, and quotes the counts with their percentages (for example twenty three respondents, representing 29.5 per cent, ...). Never begin a sentence with a numeral. A hypothesis section restates the null hypothesis, shows the table, then gives the statistic, the decision (reject or do not reject) and what it means for the sector.
+- Discussion of findings: one subsection per finding. State the result first, explain it through a named theory from Chapter Two, then compare it with one or two earlier studies already cited.
+- Chapter Five: lists use roman numerals (i. ii. iii.). Each recommendation is addressed to a named actor (regulators, management, owners, professional bodies) and tied to a finding. The suggestions for further studies ask for actual longitudinal or wider data, other states or sectors, and other variables.` },
+];
+const profileFor = field => { const p = PROFILES.find(x => x.match.test(field || "")); return p ? p.text : ""; };
+const sysFor = field => SYSTEM_T.replace(/\{\{FIELD\}\}/g, fieldOf(field)).replace("@@PROFILE@@", () => { const t = profileFor(fieldOf(field)); return t ? "\n" + t : ""; });
 const SYSTEM = sysFor("Accounting");
 
 /* ---------- blueprint (the plan every section is written from) ---------- */
@@ -284,13 +298,13 @@ ${bp.ivs.map((v, j) => `[[H3]] 2.3.${j + 1} ${v.name} and ${bp.dv.name}\n4 to 6 
 [[H3]] 2.3.${m + 1} Summary of Empirical Evidence
 One lead-in sentence, then ${m} paragraphs of about 55 words (one per independent variable) and a closing sentence.
 [[TC]] Table 2.1: Summary of Empirical Review
-[[TB open w=6,22,26,46 split=7]]
-S/N | Author (Year) | Methodology | Findings
-(one row per study discussed in 2.3, between 14 and 21 rows, numbered from 1. Methodology: 15 to 25 words naming the design, sample and tool. Findings: 25 to 40 words.)
+[[TB open w=17,15,20,28,20 split=7]]
+Author(s) and Year | Location or Context | Methodology | Key Findings | Gap Identified
+(one row per study discussed in 2.3, between 14 and 21 rows. Location or Context: 2 to 6 words. Methodology: 10 to 20 words naming the design, sample and tool. Key Findings: 20 to 35 words. Gap Identified: 12 to 20 words on what the study did not cover that this study does.)
 [[/TB]]
 [[TS]] Source: Researcher’s compilation (2026).
 [[H2]] 2.4 Summary of Literature and Knowledge Gaps
-8 paragraphs of 80 to 90 words: what the literature agrees on; where studies disagree; the gaps in terms of sector, location, period, variables and method; how the present study fills them; and how it is positioned against the theories in 2.2. Close with a paragraph beginning "Against this background, ...".
+8 paragraphs of 80 to 90 words: what the literature agrees on; where studies disagree; the gaps in terms of sector, location, period, variables and method; how the present study fills them; and how it is positioned against the theories in 2.2. Write the paragraphs on gaps so that they begin First, Second, Third and Fourth in that order. Close with a paragraph beginning "Against this background, ...".
 
 CITATION RULES: only studies and authors you are highly confident exist. Do not invent sample sizes or findings that you do not know; describe what is generally established when unsure. Every study in Table 2.1 must be discussed in 2.3 and vice versa.`;
   } },
