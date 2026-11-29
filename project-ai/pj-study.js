@@ -206,22 +206,65 @@
   }
 
   /* ---------- local sections: title page and appendix ---------- */
-  function titlePage(bp, form) {
-    const d = form.details || {}, lvl = form.level || "", up = s => String(s || "").toUpperCase();
-    const degree = /Master/.test(lvl) ? "MASTER OF SCIENCE (M.Sc.) DEGREE IN ACCOUNTING" : "BACHELOR OF SCIENCE (B.Sc.) DEGREE IN ACCOUNTING";
-    const fac = cl(d.faculty, 80) || "Faculty of Business Administration";
-    return ["[[CTR]] " + up(bp.title), "[[SP]]", "[[SP]]", "[[CTRN]] BY", "[[SP]]", "[[CTR]] " + (cl(d.name, 80) ? up(cl(d.name, 80)) : "[YOUR FULL NAME]"), "[[CTRN]] REG. NO: " + (cl(d.regNo, 30) || "[YOUR REGISTRATION NUMBER]"), "[[SP]]", "[[SP]]",
-      "[[CTRN]] A PROJECT SUBMITTED TO THE DEPARTMENT OF ACCOUNTING, " + up(fac) + ", UNIVERSITY OF UYO, IN PARTIAL FULFILMENT OF THE REQUIREMENTS FOR THE AWARD OF " + degree, "[[SP]]", "[[SP]]",
-      "[[CTRN]] SUPERVISOR: " + (cl(d.supervisor, 80) || "[SUPERVISOR’S NAME]"), "[[SP]]", "[[CTRN]] " + up(cl(d.monthYear, 30) || "[MONTH AND YEAR]"), "[[PB]]"].join("\n");
+  /* department, university, faculty and degree wording for the front pages and the questionnaire (any department) */
+  function deptCtx(bp, form) {
+    const d = (form && form.details) || {}, lvl = (form && form.level) || "", master = /Master/.test(lvl);
+    const field = cl((bp && bp.field) || (form && form.field), 100) || "Accounting", f = field.toLowerCase();
+    const dept = titleCase(field);
+    let b = master ? ["Master of Science (M.Sc.)", 1] : ["Bachelor of Science (B.Sc.)", 1];
+    if (/\blaw\b|\bjurisprudence\b/.test(f)) return { dept, uni: cl(d.university, 80) || "[NAME OF UNIVERSITY]", fac: cl(d.faculty, 80) || "[NAME OF FACULTY]", degree: master ? "Master of Laws (LL.M.) Degree" : "Bachelor of Laws (LL.B.) Degree" };
+    if (/education|pedagog|guidance|counsell?ing/.test(f)) b = [master ? "Master of Education (M.Ed.)" : "Bachelor of Education (B.Ed.)"];
+    else if (/engineering/.test(f)) b = [master ? "Master of Engineering (M.Eng.)" : "Bachelor of Engineering (B.Eng.)"];
+    else if (/english|history|linguistic|literature|religio|philosoph|theatre|theater|music|language|french|igbo|yoruba|hausa|efik|christian|islamic|fine art|performing art/.test(f)) b = [master ? "Master of Arts (M.A.)" : "Bachelor of Arts (B.A.)"];
+    return { dept, uni: cl(d.university, 80) || "[NAME OF UNIVERSITY]", fac: cl(d.faculty, 80) || "[NAME OF FACULTY]", degree: b[0] + " Degree in " + dept };
   }
-  function appendix(bp, S) {
+  function titlePage(bp, form) {
+    /* Cover, inner title page, declaration, certification, dedication and acknowledgements.
+       Every [BRACKETED] item is an editable placeholder: use Edit on this part, or fill the cover details before building. */
+    const d = form.details || {}, lvl = form.level || "", up = s => String(s || "").toUpperCase();
+    const X = deptCtx(bp, form), DEPT = X.dept, UNI = X.uni, fac = X.fac, degreeLow = X.degree, degree = X.degree.replace(/^(.*?)(\([^)]*\))(.*)$/, (m, x, y, z) => x.toUpperCase() + y + z.toUpperCase());
+    const name = cl(d.name, 80), reg = cl(d.regNo, 30), sup = cl(d.supervisor, 80), hod = cl(d.hod, 80), ex = cl(d.examiner, 80), my = cl(d.monthYear, 30);
+    const NAME = name ? up(name) : "[YOUR FULL NAME]", REG = reg || "[YOUR REGISTRATION NUMBER]", SUP = sup || "[SUPERVISOR’S NAME]", MY = up(my || "[MONTH AND YEAR]");
+    const TITLE = up(bp.title), dots = "………………………………";
+    const sig = (who, role) => ["[[CTR]] " + who, "[[CTRN]] (" + role + ")", "[[CTRN]] Department of " + DEPT, "[[CTRN]] " + fac, "[[CTRN]] " + UNI, "[[CTRN]] Signature / Date: " + dots, "[[SP]]"];
+    return [
+      /* 1. cover */
+      "[[CTR]] " + TITLE, "[[SP]]", "[[SP]]", "[[CTRN]] BY", "[[SP]]", "[[CTR]] " + NAME, "[[CTRN]] REG. NO: " + REG, "[[SP]]", "[[SP]]", "[[CTRN]] " + MY, "[[PB]]",
+      /* 2. inner title page */
+      "[[CTR]] " + TITLE, "[[SP]]", "[[CTRN]] A PROJECT", "[[CTRN]] BY", "[[SP]]", "[[CTR]] " + NAME, "[[CTRN]] REG. NO: " + REG, "[[SP]]", "[[SP]]",
+      "[[CTRN]] SUBMITTED TO THE DEPARTMENT OF " + up(DEPT) + ", " + up(fac) + ", " + up(UNI) + ", IN PARTIAL FULFILMENT OF THE REQUIREMENTS FOR THE AWARD OF " + degree, "[[SP]]",
+      "[[CTRN]] SUPERVISOR: " + SUP, "[[SP]]", "[[CTRN]] " + MY, "[[PB]]",
+      /* 3. declaration */
+      "[[CTR]] DECLARATION", "[[SP]]",
+      "I, " + (name || "[YOUR FULL NAME]") + ", hereby declare that this project titled “" + bp.title + "” is an original research work carried out by me under the supervision of " + SUP + ", a lecturer in the Department of " + DEPT + ", " + fac + ", " + UNI + ".",
+      "[[SP]]", "[[CTRN]] Signature: " + dots + "     Date: " + dots, "[[CTR]] " + NAME, "[[CTRN]] (" + REG + ")", "[[PB]]",
+      /* 4. certification */
+      "[[CTR]] CERTIFICATION", "[[SP]]",
+      "We certify that this project titled “" + bp.title + "” was written by " + (name || "[YOUR FULL NAME]") + " (" + REG + "), Department of " + DEPT + ", " + fac + ", " + UNI + ". We have examined it and found it acceptable for the award of " + degreeLow + ".",
+      "[[SP]]"].concat(sig(up(sup || "[SUPERVISOR’S NAME]"), "Project Supervisor"), sig(up(hod || "[HEAD OF DEPARTMENT’S NAME]"), "Head of Department"), sig(up(ex || "[EXTERNAL EXAMINER’S NAME]"), "External Examiner")).concat([
+      "[[PB]]",
+      /* 5. dedication: placeholder for the student to rewrite */
+      "[[CTR]] DEDICATION", "[[SP]]",
+      "This research project is dedicated to [PERSON, PEOPLE OR GOD YOU DEDICATE IT TO], for [WHY: for example love, sacrifice, guidance and faithfulness] throughout the course of this programme. [Edit or replace this paragraph with your own words.]",
+      "[[PB]]",
+      /* 6. acknowledgements: placeholders for the personal parts */
+      "[[CTR]] ACKNOWLEDGEMENTS", "[[SP]]",
+      "I wish to express my sincere gratitude to [GOD OR THE PERSON WHO SUPPORTED YOU MOST] for the strength, wisdom and grace granted to me throughout this programme and in the completion of this project.",
+      "I am sincerely grateful to my supervisor, " + SUP + ", for his or her patient guidance, valuable corrections and constructive supervision throughout this research work.",
+      "I also wish to appreciate the Head of Department, " + (hod || "[HEAD OF DEPARTMENT’S NAME]") + ", and all the lecturers in the Department of " + DEPT + ", " + UNI + ", for the knowledge and encouragement they gave me during my studies.",
+      "My heartfelt thanks go to [FAMILY MEMBERS OR GUARDIANS] for their care, support and provision, and to [FRIENDS, COURSEMATES OR OTHERS] for their help and readiness to assist whenever I needed it.",
+      "Finally, I appreciate everyone else, family, friends and well-wishers, who contributed in one way or another to the success of this project. [Edit this section so it names only the people you really want to thank.]",
+      "[[PB]]"]).join("\n");
+  }
+  function appendix(bp, S, form) {
+    const X = deptCtx(bp, form);
     const o = ["[[PB]]", "[[CTR]] APPENDIX A"];
     if (bp.design === "expost") {
       o.push("[[CTR]] PANEL DATA USED IN THE STUDY", "[[CTRN]] (Illustrative data, to be replaced with figures extracted from the sampled firms’ annual reports)", "");
       const P = S.panel; o.push("[[TC]] Table A1: Panel Data of Sampled Firms, " + S.start + " to " + S.end, "[[TB open w=" + [10, 10].concat(P.head.slice(2).map(() => 80 / (P.head.length - 2))).map(x => +x.toFixed(1)).join(",") + "]]", row(P.head)); P.rows.forEach(r => o.push(row(r))); o.push("[[/TB]]", "[[TS]] " + SRC_ILLUS_PANEL);
       return o.join("\n");
     }
-    o.push("[[CTR]] RESEARCH QUESTIONNAIRE", "[[CTRN]] Department of Accounting, University of Uyo", "", "Dear Respondent,",
+    o.push("[[CTR]] RESEARCH QUESTIONNAIRE", "[[CTRN]] Department of " + X.dept + ", " + X.uni, "", "Dear Respondent,",
       "This questionnaire has been designed to collect data for an academic research study titled “" + bp.title + ".” The information you provide will be used strictly for academic purposes and will be treated with the utmost confidentiality. Kindly complete it as candidly as possible by ticking (✓) the option that best represents your view.",
       "Thank you for your cooperation.", "Yours faithfully,", "The Researcher", "");
     o.push("[[H2]] SECTION A: DEMOGRAPHIC INFORMATION", "Please tick (✓) as appropriate.",
@@ -236,5 +279,5 @@
 
   const SMALL = /^(a|an|and|as|at|by|for|in|of|on|or the|to|the|with|from)$/i;
   const titleCase = t => String(t || "").trim().split(/\s+/).map((w, i) => /^[A-Z0-9()&]{2,}$/.test(w) ? w : i && SMALL.test(w) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-  return { titleCase, hashStr, makeRng, splitInt, numWord, words, f1, f2, f3, f4, ROMAN, CHNUM, ordinal, ols, mean, sd, corr, chi2Surv, tTwoTail, sanitizeBp, buildStudy, titlePage, appendix, tableBlock, cl };
+  return { deptCtx, titleCase, hashStr, makeRng, splitInt, numWord, words, f1, f2, f3, f4, ROMAN, CHNUM, ordinal, ols, mean, sd, corr, chi2Surv, tTwoTail, sanitizeBp, buildStudy, titlePage, appendix, tableBlock, cl };
 });
