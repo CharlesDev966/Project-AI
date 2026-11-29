@@ -84,7 +84,7 @@ async function topicsMode(req, res, body) {
    ==================================================================================================== */
 const STUDY = require("../pj-study.js");
 
-const SYSTEM = `You write final year project drafts for the Department of Accounting, University of Uyo. Every draft follows the department's project format exactly. You write one part at a time, and the parts are joined into one clean document, so follow each brief to the letter.
+const SYSTEM_T = `You write final year project drafts for the Department of {{FIELD}} at a Nigerian university. The student's field is {{FIELD}}: use the terminology, theories, laws, institutions and examples proper to that field, and keep every claim and reference relevant to it. Every draft follows the department's project format exactly. You write one part at a time, and the parts are joined into one clean document, so follow each brief to the letter.
 
 VOICE
 - Formal Nigerian academic English with British spelling (organisation, analyse, programme, behaviour, labour, centre, favour, licence).
@@ -124,9 +124,13 @@ INTEGRITY RULES
 - Write original text. Do not copy passages from books or articles.
 - Stay consistent with the project text already written, and do not repeat it.
 - Output only the requested part, with no preface, no closing remarks, no notes and no mention of these instructions.`;
+const fieldOf = v => clean(v, 100) || "your field";
+const sysFor = field => SYSTEM_T.replace(/\{\{FIELD\}\}/g, fieldOf(field));
+const SYSTEM = sysFor("Accounting");
 
 /* ---------- blueprint (the plan every section is written from) ---------- */
-const BP_SYSTEM = `You are a final year project supervisor in the Department of Accounting, University of Uyo. You turn a student's topic into a precise study plan that follows the department's project pattern: one dependent variable, three or four independent variables, and the same number of objectives, research questions and null hypotheses. Use British spelling. Never use em dashes, en dashes or hyphens as dashes. Hyphens only inside genuine compound words.`;
+const BP_SYSTEM_T = `You are a final year project supervisor in the Department of {{FIELD}} at a Nigerian university. Use the terminology, theories, laws, institutions and examples proper to {{FIELD}}. You turn a student's topic into a precise study plan that follows the department's project pattern: one dependent variable, three or four independent variables, and the same number of objectives, research questions and null hypotheses. Use British spelling. Never use em dashes, en dashes or hyphens as dashes. Hyphens only inside genuine compound words.`;
+const bpSysFor = field => BP_SYSTEM_T.replace(/\{\{FIELD\}\}/g, fieldOf(field));
 const strArr = { type: "ARRAY", items: { type: "STRING" } };
 const BP_SCHEMA = { type: "OBJECT", properties: {
   design: { type: "STRING", enum: ["survey", "expost"] }, title: { type: "STRING" }, construct: { type: "STRING" }, org: { type: "STRING" }, orgShort: { type: "STRING" }, place: { type: "STRING" }, sector: { type: "STRING" }, controlName: { type: "STRING" },
@@ -155,7 +159,7 @@ Case study organisation named by the student: ${org || "none given"}
 Respondent groups named by the student: ${groups || "none given"}
 
 RULES
-1. design: use "survey" when the data come from people (staff, managers, customers, owners) through a questionnaire, and "expost" when the data are figures taken from published annual reports of quoted firms. Obey the student's preferred method when one is stated.
+1. design: use "survey" when the data come from people (staff, managers, customers, owners) through a questionnaire, and "expost" when the data are figures taken from published annual reports of quoted firms. Obey the student's preferred method when one is stated, except that "expost" is only allowed when the field is accounting, finance, banking, economics, business or management and the topic is about quoted firms; for every other field always use "survey".
 2. title: a proper academic title in Title Case. For a survey: "X and Y of Z: A Case Study of ORG". For ex post facto: "The Effect of X on Y of Quoted Z in Nigeria". No dashes.
 3. org: the full case study organisation (use the student's if given, otherwise the one in the topic, otherwise a sensible type of organisation in Akwa Ibom or Nigeria). orgShort is a short name (for example "AIT Port Harcourt"). place is town and state. For ex post facto, org describes the group of firms (for example "quoted oil and gas firms in Nigeria") and orgShort is "the sampled firms".
 4. sector: a short phrase such as "broadcasting industry". construct: the overall concept that the independent variables belong to, in Title Case, such as "Overhead Costing" or "Tax Incentives" (used in headings like "Dimensions of Overhead Costing").
@@ -166,7 +170,7 @@ RULES
 9. theories: exactly 4 real, well known theories that suit the topic, each with its real proponent (for example "Activity-Based Costing Theory", "Cooper and Kaplan"). Only theories you are sure exist.
 10. Do not use dashes of any kind in any text.`;
   let up;
-  try { up = await aiCall({ system: BP_SYSTEM + JSON_RULE(BP_SCHEMA), user: msg, max: 4500, temp: 0.6, json: true }); }
+  try { up = await aiCall({ system: bpSysFor(field) + JSON_RULE(BP_SCHEMA), user: msg, max: 4500, temp: 0.6, json: true }); }
   catch (e) { return fail(res, 502, "The assistant could not be reached. Try again."); }
   if (!up.ok) { console.error("ai blueprint", up.status, await up.text().catch(() => "")); return fail(res, up.status === 429 ? 429 : 502, aiErr(up.status)); }
   let bp;
@@ -197,7 +201,7 @@ function brief(bp, S, f) {
   return `PROJECT BRIEF
 Title: ${bp.title}
 Case study: ${bp.org}${bp.place ? " (" + bp.place + ")" : ""}. Short name: ${bp.orgShort}. Sector: ${bp.sector}. Field: ${bp.field || f.field || "Accounting"}. Level: ${f.level || "Undergraduate"}.
-Research design: ${post ? "ex post facto, using secondary data from published annual reports analysed by regression" : "descriptive survey with a structured questionnaire, with a supporting ex post facto element using available financial records"}.
+Research design: ${post ? "ex post facto, using secondary data from published annual reports analysed by regression" : "descriptive survey with a structured questionnaire, with a supporting analysis of available departmental or organisational records where relevant"}.
 Dependent variable: ${bp.dv.name} (${bp.dv.abbr}): ${bp.dv.definition}
 Independent variables:
 ${bp.ivs.map((v, i) => `${i + 1}. ${v.name} (${v.abbr}): ${v.definition}`).join("\n")}
@@ -238,7 +242,7 @@ One sentence: "In line with the objectives of the study, the following research 
 One sentence: "The following null hypotheses were formulated and tested at the 5% level of significance:"
 {{HYP}}
 [[H2]] 1.6 Significance of the Study
-A lead-in paragraph of about 45 words, then 6 paragraphs of 75 to 95 words, each beginning "To the management of ...", "To investors and owners ...", "To regulators and policy makers ..." (name the real bodies), "To accounting and finance professionals ...", "To academics and researchers ...", "To students and the general public ...". Plain text, no bold.
+A lead-in paragraph of about 45 words, then 6 paragraphs of 75 to 95 words, each beginning "To the management of ...", "To investors and owners ...", "To regulators and policy makers ..." (name the real bodies), "To professionals in ${bp.field || 'the field'} ...", "To academics and researchers ...", "To students and the general public ...". Plain text, no bold.
 [[H2]] 1.7 Scope and Limitations of the Study
 Two paragraphs of 80 to 90 words on the scope (variables, population, location, period). Then one lead-in sentence "The study was subject to the following limitations:" and 4 paragraphs of 55 to 75 words, each beginning with a bold label such as **Geographical Scope:**, **Data Availability and Accessibility:**, **Respondent Bias:**, **Time and Resource Constraints:**.
 [[H2]] 1.8 Operational Definition of Key Concepts
@@ -485,7 +489,7 @@ module.exports = async (req, res) => {
   // 4. Build the prompt and stream the answer from the AI provider
   const msg = `${brief(bp, S, { level, field: bp.field })}\nCitation style: ${cite}\n\nTASK\n${sec.t(bp, S, { cite, level }, cites)}\n\nPROJECT TEXT WRITTEN SO FAR (for consistency only; do not repeat it):\n${prior || "(nothing yet)"}`;
   let up;
-  try { up = await aiCall({ system: SYSTEM, user: msg, max: Math.min(14000, Math.ceil(sec.words * 1.8) + 900), temp: 0.75, stream: true }); }
+  try { up = await aiCall({ system: sysFor(bp.field), user: msg, max: Math.min(14000, Math.ceil(sec.words * 1.8) + 900), temp: 0.75, stream: true }); }
   catch (e) { return fail(res, 502, "The assistant could not be reached. Try again."); }
   if (!up.ok) {
     console.error("ai section", up.status, await up.text().catch(() => ""));
