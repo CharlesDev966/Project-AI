@@ -21,12 +21,23 @@ const total = r => parseInt((r.headers.get("content-range") || "0/0").split("/")
 /* ---------- AI call helpers (OpenAI-compatible chat completions) ---------- */
 const shape = sc => sc.type === "ARRAY" ? [shape(sc.items)] : sc.type === "OBJECT" ? Object.fromEntries(Object.entries(sc.properties).map(([k, v]) => [k, shape(v)])) : (sc.enum ? sc.enum.join(" | ") : "string");
 const JSON_RULE = sc => `\n\nReturn ONLY one valid JSON object (no markdown, no commentary) in exactly this shape. Replace each placeholder with real content. Arrays hold as many items as the rules above ask for:\n${JSON.stringify(shape(sc))}`;
-function aiCall({ system, user, max, temp, json, stream }) {
+function aiCallOnce({ system, user, max, temp, json, stream }) {
   const body = { model: MODEL, messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: max, temperature: temp };
   if (IS_GPT_OSS && AI_BASE.includes("groq.com")) body.reasoning_effort = "low"; // gpt-oss "thinks" first; keep it short so the token budget goes to the answer
   if (json) body.response_format = { type: "json_object" };
   if (stream) body.stream = true;
   return fetch(AI_BASE + "/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + AI_KEY, "content-type": "application/json" }, body: JSON.stringify(body) });
+}
+/* Groq sometimes rejects its own malformed JSON (400 json_validate_failed). That is random, so retry up to twice at a lower temperature before giving up. */
+async function aiCall(o) {
+  if (!o.json) return aiCallOnce(o);
+  for (let n = 0; ; n++) {
+    const r = await aiCallOnce(n ? Object.assign({}, o, { temp: Math.min(o.temp == null ? 0.5 : o.temp, 0.4) }) : o);
+    if (r.status !== 400) return r;
+    const t = await r.text().catch(() => "");
+    if (!/json_validate_failed/.test(t) || n >= 2) return new Response(t, { status: 400, headers: { "content-type": "application/json" } });
+    console.error("ai json retry", n + 1);
+  }
 }
 const aiText = d => ((d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "");
 const aiErr = st => st === 429 ? "The free AI quota is busy right now. Wait a minute and try again." : (st === 401 || st === 403) ? "The AI key was rejected (code " + st + "). Please tell the site admin." : "The assistant is unavailable right now (code " + st + ").";
@@ -61,7 +72,7 @@ async function topicsMode(req, res, body) {
   const msg = `Suggest 6 project topics.\nField of study: ${field}\nStudent interests: ${interest || "not stated, choose current and relevant areas"}\nPlace or sector focus: ${scope || "Nigeria in general"}\nAcademic level: ${level}\nPreferred approach: ${approach}\n\nFor each topic give: title (a proper academic title), angle (1 or 2 sentences on the problem or gap it addresses), method (one sentence: design, sample or sources, and analysis technique), data (where the student can realistically get the data), difficulty (Easy, Moderate or Challenging).`;
   const TS = { type: "OBJECT", properties: { topics: TOPIC_SCHEMA } };
   let up;
-  try { up = await aiCall({ system: TOPIC_SYSTEM + JSON_RULE(TS), user: msg, max: 2500, temp: 0.9, json: true }); }
+  try { up = await aiCall({ system: TOPIC_SYSTEM + JSON_RULE(TS), user: msg, max: 2500, temp: 0.7, json: true }); }
   catch (e) { return fail(res, 502, "The assistant could not be reached. Try again."); }
   if (!up.ok) { console.error("ai topics", up.status, await up.text().catch(() => "")); return fail(res, up.status === 429 ? 429 : 502, aiErr(up.status)); }
   let topics;
