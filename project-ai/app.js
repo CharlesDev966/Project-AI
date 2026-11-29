@@ -75,7 +75,7 @@ function tgView(){const f=TG.form,opt=(a,v)=>a.map(x=>`<option ${x===v?"selected
   TG.list.length?TG.list.map((t,i)=>`<article class="tgCard" style="animation-delay:${i*70}ms"><div class="tgN">${String(i+1).padStart(2,"0")}</div><div><h3>${esc(t.title)}</h3><p class="tgAngle">${esc(t.angle)}</p><dl class="tgMeta"><div><dt>Method</dt><dd>${esc(t.method)}</dd></div><div><dt>Data</dt><dd>${esc(t.data)}</dd></div></dl><div class="tgFoot"><span class="tgChip ${esc(t.difficulty)}">${esc(t.difficulty)}</span><span class="tgAct"><button class="pjT" data-tgcp="${i}">Copy</button><button class="btn p" data-tguse="${i}">Use this topic</button></span></div></div></article>`).join(""):
   '<div class="tgEmpty"><b>Your topics will appear here</b>Enter your field and an interest or two, then tap Generate. You get six topics with a research angle, method and data source for each.</div>';
  return `<div class="pjSetup tg"><div><span class="pjBadge"><i></i>Topic generator</span><h1>Find a topic worth writing.</h1><p class="pjLead">Get researchable project topics shaped for a Nigerian university, each with a clear angle, a method and a realistic data source.</p>
- <div class="pjCard"><label>Field or department<input class="inp" id="tgF" maxlength="100" value="${esc(f.field)}" placeholder="e.g. Accounting, Banking and Finance"></label>
+ <div class="pjCard"><label>Field or department<input class="inp" id="tgF" maxlength="100" value="${esc(f.field)}" placeholder="e.g. Law, Nursing, Computer Science, Accounting"></label>
  <label><span>What interests you? <span class="note">Optional</span></span><input class="inp" id="tgI" maxlength="120" value="${esc(f.interest)}" placeholder="e.g. taxation, SMEs, fintech, fraud, public sector"></label>
  <label><span>Place or sector <span class="note">Optional</span></span><input class="inp" id="tgS" maxlength="100" value="${esc(f.scope)}" placeholder="e.g. Akwa Ibom State, Nigerian banks, manufacturing"></label>
  <div class="pjTwo"><label>Level<select class="inp" id="tgL">${opt(["High School","Undergraduate / Bachelor's","Master's"],f.level)}</select></label><label>Approach<select class="inp" id="tgM">${opt(["Any","Quantitative","Qualitative","Mixed"],f.method)}</select></label></div>
@@ -204,7 +204,7 @@ $("#pjp").addEventListener("click",async e=>{const t=e.target,c=s=>t.closest(s);
   if(a==="start"){PJ.tab="draft";PJ.view=PJ.run?"work":"setup";return pjRender()}
   if(a==="topics"){PJ.tab="topics";PJ.view="setup";return pjRender()}
   if(a==="continue"){if(!Object.keys(PJ.parts).length){const p=pjList()[0];if(p){PJ.id=p.id;PJ.form={...PJD0(),...p.form,details:{...PJD0().details,...(p.form.details||{})}};PJ.bp=p.bp||null;PJ.parts={...p.parts};PJ.done={...(p.done||{})};if(PJ.parts.c2&&!PJ.parts.c2a){PJ.parts.c2a=PJ.parts.c2;PJ.done.c2a=PJ.done.c2;delete PJ.parts.c2;delete PJ.done.c2}}}PJ.view=Object.keys(PJ.parts).length?"work":"setup";return pjRender()}}
- if(b=c("[data-pj-scroll]")){const el=document.getElementById(b.dataset.pjScroll==="how"?"pjHow":"pjFeatures");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(b=c("[data-pj-scroll]")){const el=document.getElementById({how:"pjHow",pricing:"pjPricing"}[b.dataset.pjScroll]||"pjFeatures");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
  if(c("#pjBack")){if(PJ.view==="setup"){pjReadForm();PJ.view="home";return pjRender()}return pjClose()}
  if(c("#pjStop")){PJ.ctl&&PJ.ctl.abort();return}
  if(c("#pjCont")||c("#pjRetry"))return pjRun();
