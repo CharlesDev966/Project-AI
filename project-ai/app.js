@@ -83,7 +83,7 @@ function tgView(){const f=TG.form,opt=(a,v)=>a.map(x=>`<option ${x===v?"selected
  <p class="note">Each generation uses a small part of your daily allowance. Topics are ideas to discuss with your supervisor, not approved titles.</p></div></div>
  <div class="tgRes"><div class="tgHd"><h3>${TG.list.length&&!TG.busy?"Suggested topics":"Ideas"}</h3>${TG.list.length&&!TG.busy?`<span class="note">${TG.list.length} topics</span>`:""}</div>${res}</div></div>`}
 async function tgGen(){if(TG.busy)return;tgRead();if(TG.form.field.length<3){TG.err="Enter your field of study.";return pjRender()}
- TG.busy=true;TG.err="";pjRender();const tok=await pjTok();if(!tok){TG.busy=false;return}
+ TG.busy=true;TG.err="";pjRender();const tok="ok";
  try{const r=await fetch("/api/project",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode:"topics",form:TG.form})});
   if(!r.ok){let m="";try{m=(await r.json()).error}catch(e){}throw new Error(m||"The assistant is unavailable right now (error "+r.status+"). Please try again shortly.")}
   const d=await r.json();if(!d.topics||!d.topics.length)throw new Error("No topics came back. Tap Generate again.");TG.list=d.topics;tgSave()}
@@ -139,7 +139,7 @@ function pjRender(){const p=$("#pjp"),keep=p.querySelector(".pjMain"),vk=PJ.view
   else if(hm)hm.dataset.ready="true";
   PJ.splash=false;return}
  p.classList.remove("home");
- const work=PJ.view==="work",top=`<div class="pjTop"><button class="ib" id="pjBack" aria-label="${work?"Close":"Back"}">←</button><b>Project AI</b><span class="note pjStat" id="pjStat">${work?esc(pjStatText()):""}</span>${work?"":pjTabs()}${work?`<span class="pjAct">${PJ.run?'<button class="btn s" id="pjStop">Stop</button>':(!pjAllDone()&&Object.keys(PJ.parts).length?'<button class="btn p" id="pjCont">Continue</button>':"")}<button class="btn s" id="pjCopy">Copy</button><button class="btn p" id="pjDoc">Word file</button>${PJ.run?"":'<button class="btn s" id="pjNew">New</button>'}</span>`:""}</div>${work?'<div class="pjBarW"><i id="pjBar" style="width:'+(pjCount()/PJS.length*100)+'%"></i></div>':""}`;
+ const work=PJ.view==="work",top=`<div class="pjTop"><button class="ib" id="pjBack" aria-label="${work?"Close":"Back"}">←</button><b>Project AI</b><span class="note pjStat" id="pjStat">${work?esc(pjStatText()):""}</span>${work?"":pjTabs()}${work?"":'<button class="btn s" data-acct="account" style="margin-left:auto">Account</button>'}${work?`<span class="pjAct">${PJ.run?'<button class="btn s" id="pjStop">Stop</button>':(!pjAllDone()&&Object.keys(PJ.parts).length?'<button class="btn p" id="pjCont">Continue</button>':"")}<button class="btn s" id="pjCopy">Copy</button><button class="btn p" id="pjDoc">Word file</button>${PJ.run?"":'<button class="btn s" id="pjNew">New</button>'}</span>`:""}</div>${work?'<div class="pjBarW"><i id="pjBar" style="width:'+(pjCount()/PJS.length*100)+'%"></i></div>':""}`;
  p.innerHTML=top+`<div class="pjMain">${work?pjWork():(PJ.tab==="topics"?tgView():pjSetup())}</div>`;const m=p.querySelector(".pjMain");if(m)m.scrollTop=sy;if(window.PJKin)PJKin.mount()}
 function pjSetup(){const f=PJ.form,d=f.details||{},l=pjList(),opt=(a,v)=>a.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join(""),inp=(id,v,ph,ml)=>`<input class="inp" id="${id}" maxlength="${ml||80}" placeholder="${ph}" value="${esc(v||"")}">`;
  return `<div class="kinWork">${PJKin.setupStage({topic:f.topic,level:f.level,method:f.method})}</div>
@@ -161,9 +161,10 @@ function pjPlanCard(){const b=PJ.bp;if(!b)return"";let S;try{S=PJStudy.buildStud
 function pjWork(){return `<div class="pjWork kinWork">${PJKin.workStage(pjKinInfo())}
  <div class="pjCol">${PJ.err&&!PJ.run?`<div class="pjErr"><span>${esc(PJ.err)}</span><button class="btn s" id="pjRetry" style="height:38px">Try again</button></div>`:""}${pjPlanCard()}<article class="pjPaper">${PJO.map(pjSecHTML).join("")}${pjAllDone()?`<p class="note" style="font-family:var(--b)">${esc(PJN)}</p>`:""}</article></div></div>`}
 
-const pjTok=async()=>"ok";
-const pjHead=()=>({"content-type":"application/json"});
-async function pjErrMsg(r){let m="";try{m=(await r.json()).error}catch(e){}if(!m&&r.status===404)m="The /api/project endpoint was not found. Deploy the api folder with the site.";return m||"The assistant is unavailable right now (error "+r.status+"). Please try again shortly."}
+/* sign-in is handled by pj-account.js; no session means the sign-in box opens and the run stops */
+const pjTok=async()=>{if(!window.PJAcct)return "ok";const t=await PJAcct.token();if(!t){PJ.run=false;pjRender()}return t};
+const pjHead=tok=>({"content-type":"application/json",authorization:"Bearer "+tok});
+async function pjErrMsg(r){let m="";try{m=(await r.json()).error}catch(e){}if(r.status===402&&window.PJAcct)setTimeout(()=>PJAcct.openPay(),60);if(r.status===401&&window.PJAcct)setTimeout(()=>PJAcct.openAccount(),60);if(!m&&r.status===404)m="The /api/project endpoint was not found. Deploy the api folder with the site.";return m||"The assistant is unavailable right now (error "+r.status+"). Please try again shortly."}
 /* step 1: the study plan (variables, objectives, questions, hypotheses, questionnaire items), made once */
 async function pjPlan(tok){PJ.cur="plan";PJ.fail=null;PJ.err="";pjStat();PJ.ctl=new AbortController();
  try{const f=PJ.form,r=await fetch("/api/project",{method:"POST",signal:PJ.ctl.signal,headers:pjHead(tok),body:JSON.stringify({mode:"blueprint",form:{topic:f.topic,level:f.level,field:f.field,method:f.method,org:f.org,groups:f.groups,population:f.population}})});
@@ -194,10 +195,11 @@ function pjMarkup(){const o=[],strip=(t,w)=>t.replace(new RegExp("^\\s*(?:\\[\\[
   else if(k==="refs"){o.push("[[PH]] REFERENCES",strip(t,"REFERENCES"))}
   else o.push(t)});
  o.push("[[SP]]","[[TS]] "+PJN);return o.join("\n\n")}
-function pjDoc(){if(!PJ.parts.c1&&!PJ.parts.title)return toast("Nothing to download yet.");
+function pjDoc(){if(!PJ.parts.c1&&!PJ.parts.title)return toast("Nothing to download yet.");if(window.PJAcct&&!PJAcct.paid()){toast("The Word file is part of the paid plan.");return PJAcct.openPay()}
  const blob=PJDoc.toDocx(PJDoc.parse(pjMarkup()),{title:(PJ.bp&&PJ.bp.title)||PJ.form.topic}),a=document.createElement("a");
  a.href=URL.createObjectURL(blob);a.download="project-draft.docx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);
  toast("Word file downloaded. Replace the illustrative data and check every reference before you submit.")}
+document.addEventListener("pj-access",()=>{if(PJ.bp&&!PJ.run&&PJ.view==="work"&&!pjAllDone())pjRun()});
 $("#pjp").addEventListener("click",async e=>{const t=e.target,c=s=>t.closest(s);let b;
  if(b=c("[data-pj]")){const a=b.dataset.pj;
   if(a==="back")return pjClose();

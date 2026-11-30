@@ -1,0 +1,37 @@
+/* Project AI: account, paywall and referral dialogs */
+.acO{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgba(4,2,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:inherit}
+.acM{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 22px 22px;border-radius:18px;background:#0d0b16;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px -30px rgba(124,58,237,.55)}
+.acX{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer}
+.acX:hover{background:rgba(255,255,255,.08);color:#fff}
+.acC{display:grid;gap:12px}
+.acC h3{margin:0;font-size:21px;font-weight:650;letter-spacing:-.02em;padding-right:26px}
+.acS{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.66)}
+.acS b{color:#fff;font-weight:600}
+#acF{display:grid;gap:12px}
+.acL{display:grid;gap:6px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.acI{height:44px;width:100%;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:15px}
+.acI:focus{outline:2px solid #a78bfa;outline-offset:1px}
+.acB{display:flex;align-items:center;justify-content:center;height:46px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:550;cursor:pointer;text-decoration:none;box-sizing:border-box;padding:0 14px}
+.acB.p{background:#fff;color:#000;border-color:#fff}
+.acB.p:hover{background:#ede9fe}.acB.s:hover{background:rgba(255,255,255,.08)}
+.acB:disabled{opacity:.55;cursor:default}
+.acA{border:0;background:transparent;color:#c4b5fd;font:inherit;font-size:13.5px;cursor:pointer;padding:6px 2px;text-align:left}
+.acA:hover{text-decoration:underline}
+.acRow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.acMsg{margin:0;min-height:0;font-size:13px;line-height:1.5;color:#fca5a5}.acMsg:empty{display:none}.acMsg.ok{color:#86efac}
+.acPlans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acPl{display:grid;gap:3px;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#fff;font:inherit;text-align:center;cursor:pointer}
+.acPl b{font-size:13.5px;font-weight:600}.acPl span{font-size:15px;font-weight:700}.acPl i{font-style:normal;font-size:11px;line-height:1.3;color:rgba(255,255,255,.55)}
+.acPl.on{border-color:#a78bfa;background:rgba(124,58,237,.22)}
+.acBank{display:grid;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.acBank div{display:flex;justify-content:space-between;gap:12px;font-size:14px}.acBank span{color:rgba(255,255,255,.55)}.acBank b{font-weight:600;text-align:right;word-break:break-word}
+.acSt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acSt div{display:grid;gap:3px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.acSt span{font-size:11.5px;color:rgba(255,255,255,.55)}.acSt b{font-size:17px}
+.acLs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.acLs li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04)}
+.acLs span{color:rgba(255,255,255,.6)}.acLs b{font-weight:600;text-align:right}
+.acLs b.pending{color:#fcd34d}.acLs b.confirmed{color:#86efac}.acLs b.paid{color:#93c5fd}
+.acFl{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9100;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:#fff;color:#000;font-size:14px;font-weight:550;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:opacity .3s}
+.acFl.out{opacity:0}
+@media(max-width:420px){.acPlans{grid-template-columns:1fr}.acPl{grid-template-columns:1fr auto;text-align:left;align-items:center}.acPl i{grid-column:1/-1}}

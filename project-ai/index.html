@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/pj-home.css">
-<link rel="stylesheet" href="/pj-kin.css">
+<link rel="stylesheet" href="/pj-kin.css"> <link rel="stylesheet" href="/pj-account.css">
 </head><body>
 <div id="pjp" class="show" aria-label="Project AI"></div>
 <template id="pjHomeTpl">
@@ -64,6 +64,8 @@
       </div>
       <div class="tw-flex tw-items-center tw-gap-2">
         <button data-pj="topics" class="tw-hidden tw-h-10 tw-items-center tw-rounded-lg tw-px-4 tw-text-[14px] tw-text-white/80 hover:tw-text-white sm:tw-flex">Find a topic</button>
+        <button data-acct="refer" class="tw-hidden tw-h-10 tw-items-center tw-rounded-lg tw-px-4 tw-text-[14px] tw-text-white/80 hover:tw-text-white sm:tw-flex">Refer &amp; earn</button>
+        <button data-acct="account" class="tw-flex tw-h-10 tw-items-center tw-rounded-lg tw-px-4 tw-text-[14px] tw-text-white/80 hover:tw-text-white">Account</button>
         <button data-pj="start" class="tw-h-10 tw-rounded-lg tw-bg-white tw-px-4 tw-text-[14px] tw-font-medium tw-text-black hover:tw-bg-violet-100">Get started</button>
       </div>
     </nav>
@@ -240,5 +242,8 @@
 <script src="/pj-study.js"></script>
 <script src="/pj-doc.js"></script>
 <script src="/pj-kin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/pj-config.js"></script>
+<script src="/pj-account.js"></script>
 <script src="/app.js"></script>
 </body></html>

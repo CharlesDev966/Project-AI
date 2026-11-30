@@ -48,7 +48,7 @@ const parseJson = t => JSON.parse(String(t).replace(/^\s*```(?:json)?|```\s*$/g,
 const HITS = new Map();
 function hit(req, kind) {
   const ip = ((req.headers["x-forwarded-for"] || "").split(",")[0] || (req.socket && req.socket.remoteAddress) || "anon").trim();
-  const key = ip + "|" + kind, now = Date.now(), arr = (HITS.get(key) || []).filter(t => now - t < 864e5);
+  const key = (req.pjUser ? req.pjUser.id : ip) + "|" + kind, now = Date.now(), arr = (HITS.get(key) || []).filter(t => now - t < 864e5);
   const max = kind === "topics" ? TOPIC_LIMIT : USER_LIMIT;
   if (arr.length >= max) { HITS.set(key, arr); return false; }
   arr.push(now); HITS.set(key, arr); return true;
@@ -485,6 +485,30 @@ IN-TEXT CITATIONS FOUND IN THE PROJECT: ${cites && cites.length ? cites.join("; 
 };
 const SEC_ORDER = Object.keys(SEC);
 
+/* ---------- accounts: who is asking, and have they paid? (Supabase, using the student's own token) ---------- */
+const SB_URL = (process.env.SUPABASE_URL || "https://wcikankedtelqbojzjdm.supabase.co").replace(/\/+$/, "");
+const SB_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjaWthbmtlZHRlbHFib2p6amRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4NzQ4ODAsImV4cCI6MjEwNzQ1MDg4MH0.lo1ZscA3uVBsggtxHW9U2YPPDhQAWYa3pATioq83wQ4";
+const FREE_SECTIONS = ["c1"]; // everything else needs a paid plan
+async function authUser(req) {
+  const m = /^Bearer\s+(\S+)$/.exec(String(req.headers.authorization || ""));
+  if (!m) return { status: 401, error: "Please sign in to write your project." };
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/user", { headers: { apikey: SB_KEY, Authorization: "Bearer " + m[1] } });
+    if (r.status === 401 || r.status === 403) return { status: 401, error: "Your session expired. Please sign in again." };
+    if (!r.ok) return { status: 503, error: "Could not check your account. Try again shortly." };
+    const u = await r.json();
+    if (!u || !u.id) return { status: 401, error: "Please sign in to write your project." };
+    return { user: { id: u.id, token: m[1] } };
+  } catch (e) { return { status: 503, error: "Could not check your account. Try again shortly." }; }
+}
+async function isPaid(user) {
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/pj_is_paid", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + user.token, "content-type": "application/json" }, body: "{}" });
+    if (!r.ok) return null;
+    return (await r.json()) === true;
+  } catch (e) { return null; }
+}
+
 module.exports = async (req, res) => {
     if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
   if (req.method !== "POST") return fail(res, 405, "Method not allowed.");
@@ -492,8 +516,18 @@ module.exports = async (req, res) => {
 
 
   const body = req.body || {};
-  if (body.mode === "topics") return topicsMode(req, res, body);
+  if (body.mode === "topics") return topicsMode(req, res, body); // the topic finder stays open to everyone
+
+  // Everything below needs a signed-in student; paid plans unlock every section.
+  const au = await authUser(req);
+  if (au.error) return fail(res, au.status, au.error);
+  req.pjUser = au.user;
   if (body.mode === "blueprint") return blueprintMode(req, res, body);
+  if (SEC[body.section] && !FREE_SECTIONS.includes(body.section)) {
+    const paid = await isPaid(au.user);
+    if (paid === null) return fail(res, 503, "Could not check your plan. Try again shortly.");
+    if (!paid) return fail(res, 402, "Unlock the full draft to keep going.");
+  }
 
   // 2. Validate input (the client can only pick a section id and project details, never free-form prompts)
   const sec = SEC[body.section];
