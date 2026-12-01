@@ -46,12 +46,17 @@ async function callWithJsonRetry(p, o) {
     console.error("ai json retry", p.name, n + 1);
   }
 }
+/* Workload split: each chapter has a preferred provider so no single free quota carries the whole project.
+   Groq (small request limits) gets the short parts, Gemini (huge context) the longest chapters, OpenRouter the rest.
+   If the preferred provider fails, the others are tried in order. Set AI_SPLIT=off in Vercel to go back to "Groq first for everything". */
+const SPLIT = { c1: "primary", c2a: "gemini", c2b: "openrouter", c3: "gemini", c4: "gemini", c5: "primary", abs: "primary", refs: "openrouter" };
 async function aiCall(o) {
   let last = null;
-  for (const p of PROVIDERS) {
+  const order = o.prefer && process.env.AI_SPLIT !== "off" ? PROVIDERS.slice().sort((a, b) => (b.name === o.prefer) - (a.name === o.prefer)) : PROVIDERS;
+  for (const p of order) {
     try {
       const r = await callWithJsonRetry(p, o);
-      if (r.ok) { if (p.name !== "primary") console.error("ai fallback used:", p.name); return r; }
+      if (r.ok) { if (o.prefer ? p.name !== o.prefer : p.name !== "primary") console.error("ai fallback used:", p.name); return r; }
       const t = await r.text().catch(() => "");
       console.error("ai provider failed", p.name, r.status, t.slice(0, 300));
       last = new Response(t, { status: r.status, headers: { "content-type": "application/json" } });
@@ -569,7 +574,7 @@ module.exports = async (req, res) => {
   // 4. Build the prompt and stream the answer from the AI provider
   const msg = `${brief(bp, S, { level, field: bp.field })}\nCitation style: ${cite}\n\nTASK\n${sec.t(bp, S, { cite, level }, cites)}\n\nPROJECT TEXT WRITTEN SO FAR (for consistency only; do not repeat it):\n${prior || "(nothing yet)"}`;
   let up;
-  try { up = await aiCall({ system: sysFor(bp.field), user: msg, max: Math.min(14000, Math.ceil(sec.words * 1.8) + 900), temp: 0.75, stream: true }); }
+  try { up = await aiCall({ system: sysFor(bp.field), user: msg, max: Math.min(14000, Math.ceil(sec.words * 1.8) + 900), temp: 0.75, stream: true, prefer: SPLIT[body.section] }); }
   catch (e) { return fail(res, 502, "The assistant could not be reached. Try again."); }
   if (!up.ok) {
     console.error("ai section", up.status, await up.text().catch(() => ""));
