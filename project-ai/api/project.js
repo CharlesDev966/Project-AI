@@ -21,23 +21,44 @@ const total = r => parseInt((r.headers.get("content-range") || "0/0").split("/")
 /* ---------- AI call helpers (OpenAI-compatible chat completions) ---------- */
 const shape = sc => sc.type === "ARRAY" ? [shape(sc.items)] : sc.type === "OBJECT" ? Object.fromEntries(Object.entries(sc.properties).map(([k, v]) => [k, shape(v)])) : (sc.enum ? sc.enum.join(" | ") : "string");
 const JSON_RULE = sc => `\n\nReturn ONLY one valid JSON object (no markdown, no commentary) in exactly this shape. Replace each placeholder with real content. Arrays hold as many items as the rules above ask for:\n${JSON.stringify(shape(sc))}`;
-function aiCallOnce({ system, user, max, temp, json, stream }) {
-  const body = { model: MODEL, messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: max, temperature: temp };
-  if (IS_GPT_OSS && AI_BASE.includes("groq.com")) body.reasoning_effort = "low"; // gpt-oss "thinks" first; keep it short so the token budget goes to the answer
+/* ---------- provider chain: Groq (or whatever AI_* points to) first, then Gemini, then OpenRouter ----------
+   All three speak the OpenAI chat-completions format, so the rest of this file does not change.
+   A provider is skipped when its key is not set. If one fails (rate limit, request too large, outage, bad key), the next one is tried. */
+const PROVIDERS = [
+  { name: "primary", base: AI_BASE, key: AI_KEY, model: MODEL },
+  { name: "gemini", base: "https://generativelanguage.googleapis.com/v1beta/openai", key: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || "gemini-2.5-flash" },
+  { name: "openrouter", base: "https://openrouter.ai/api/v1", key: process.env.OPENROUTER_API_KEY, model: process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b:free" }
+].filter(p => p.key);
+function callProvider(p, { system, user, max, temp, json, stream }) {
+  const body = { model: p.model, messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: max, temperature: temp };
+  if (p.name === "primary" && p.model.includes("gpt-oss") && p.base.includes("groq.com")) body.reasoning_effort = "low"; // gpt-oss "thinks" first; keep it short so the token budget goes to the answer
   if (json) body.response_format = { type: "json_object" };
   if (stream) body.stream = true;
-  return fetch(AI_BASE + "/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + AI_KEY, "content-type": "application/json" }, body: JSON.stringify(body) });
+  return fetch(p.base + "/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + p.key, "content-type": "application/json" }, body: JSON.stringify(body) });
 }
-/* Groq sometimes rejects its own malformed JSON (400 json_validate_failed). That is random, so retry up to twice at a lower temperature before giving up. */
-async function aiCall(o) {
-  if (!o.json) return aiCallOnce(o);
+/* Some providers reject their own malformed JSON (400 json_validate_failed). That is random, so retry up to twice at a lower temperature before moving on. */
+async function callWithJsonRetry(p, o) {
   for (let n = 0; ; n++) {
-    const r = await aiCallOnce(n ? Object.assign({}, o, { temp: Math.min(o.temp == null ? 0.5 : o.temp, 0.4) }) : o);
-    if (r.status !== 400) return r;
+    const r = await callProvider(p, n ? Object.assign({}, o, { temp: Math.min(o.temp == null ? 0.5 : o.temp, 0.4) }) : o);
+    if (!o.json || r.status !== 400) return r;
     const t = await r.text().catch(() => "");
     if (!/json_validate_failed/.test(t) || n >= 2) return new Response(t, { status: 400, headers: { "content-type": "application/json" } });
-    console.error("ai json retry", n + 1);
+    console.error("ai json retry", p.name, n + 1);
   }
+}
+async function aiCall(o) {
+  let last = null;
+  for (const p of PROVIDERS) {
+    try {
+      const r = await callWithJsonRetry(p, o);
+      if (r.ok) { if (p.name !== "primary") console.error("ai fallback used:", p.name); return r; }
+      const t = await r.text().catch(() => "");
+      console.error("ai provider failed", p.name, r.status, t.slice(0, 300));
+      last = new Response(t, { status: r.status, headers: { "content-type": "application/json" } });
+    } catch (e) { console.error("ai provider unreachable", p.name, e && e.message); }
+  }
+  if (last) return last;
+  throw new Error("no AI provider available");
 }
 const aiText = d => ((d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "");
 const aiErr = st => st === 429 ? "The free AI quota is busy right now. Wait a minute and try again." : (st === 401 || st === 403) ? "The AI key was rejected (code " + st + "). Please tell the site admin." : "The assistant is unavailable right now (code " + st + ").";
