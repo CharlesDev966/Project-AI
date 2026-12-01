@@ -512,8 +512,8 @@ IN-TEXT CITATIONS FOUND IN THE PROJECT: ${cites && cites.length ? cites.join("; 
 const SEC_ORDER = Object.keys(SEC);
 
 /* ---------- accounts: who is asking, and have they paid? (Supabase, using the student's own token) ---------- */
-const SB_URL = (process.env.SUPABASE_URL || "https://wcikankedtelqbojzjdm.supabase.co").replace(/\/+$/, "");
-const SB_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjaWthbmtlZHRlbHFib2p6amRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4NzQ4ODAsImV4cCI6MjEwNzQ1MDg4MH0.lo1ZscA3uVBsggtxHW9U2YPPDhQAWYa3pATioq83wQ4";
+const SB_URL = (process.env.SUPABASE_URL || "https://oebpehpqvyrapcjsdzaq.supabase.co").replace(/\/+$/, "");
+const SB_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_ga5_gakso17PartQOIZuYw_2zUdU4gG"; // public (publishable) key of the Project AI Supabase project; safe to be in code
 const FREE_SECTIONS = ["c1"]; // everything else needs a paid plan
 async function authUser(req) {
   const m = /^Bearer\s+(\S+)$/.exec(String(req.headers.authorization || ""));
